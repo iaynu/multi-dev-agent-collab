@@ -1,0 +1,144 @@
+commit 2f9eb29
+web: order list page
+
+---
+ web/src/pages/OrderList.jsx          | 28 ++++++++++++++++++++++++++++
+ web/src/pages/OrderList.jsx.logic.js |  6 ++++++
+ web/test/orderList.test.mjs          | 10 ++++++++++
+ web/test/orderListApi.test.mjs       | 13 +++++++++++++
+ 4 files changed, 57 insertions(+)
+
+diff --git a/web/src/pages/OrderList.jsx b/web/src/pages/OrderList.jsx
+new file mode 100644
+index 0000000..8b61389
+--- /dev/null
++++ b/web/src/pages/OrderList.jsx
+@@ -0,0 +1,28 @@
++import React, { useEffect, useState } from "react";
++import { fetchOrders } from "../api/orders.js";
++import { formatMoney } from "../view/orderView.js";
++
++// 개발자 B가 feat/web-orders에서 새로 만든 주문 목록 화면
++export default function OrderList() {
++  const [orders, setOrders] = useState([]);
++  useEffect(() => { fetchOrders().then(setOrders); }, []);
++  const grandTotal = orders.reduce((sum, o) => sum + o.total_price, 0);
++  return (
++    <table>
++      <tbody>
++        {orders.map((o) => (
++          <tr key={o.id}>
++            <td>{o.id}</td>
++            <td>{o.status}</td>
++            <td>{formatMoney(o.total_price, o.currency)}</td>
++          </tr>
++        ))}
++      </tbody>
++      <tfoot><tr><td colSpan={3}>{formatMoney(grandTotal, "USD")}</td></tr></tfoot>
++    </table>
++  );
++}
++
++export function listTotals(orders) {
++  return orders.map((o) => formatMoney(o.total_price, o.currency));
++}
+diff --git a/web/src/pages/OrderList.jsx.logic.js b/web/src/pages/OrderList.jsx.logic.js
+new file mode 100644
+index 0000000..3d16c0a
+--- /dev/null
++++ b/web/src/pages/OrderList.jsx.logic.js
+@@ -0,0 +1,6 @@
++import { formatMoney } from "../view/orderView.js";
++
++// OrderList.jsx와 같은 계산(빌드 없이 테스트하기 위해 분리)
++export function listTotals(orders) {
++  return orders.map((o) => formatMoney(o.total_price, o.currency));
++}
+diff --git a/web/test/orderList.test.mjs b/web/test/orderList.test.mjs
+new file mode 100644
+index 0000000..0c920ce
+--- /dev/null
++++ b/web/test/orderList.test.mjs
+@@ -0,0 +1,10 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++import { listTotals } from "../src/pages/OrderList.jsx.logic.js";
++
++const fx = JSON.parse(readFileSync(process.env.ORDER_FIXTURE, "utf8"));
++
++test("order list renders numeric totals from the real backend response", () => {
++  for (const t of listTotals(fx.list)) assert.match(t, /^[A-Z]{3} \d+\.\d{2}$/);
++});
+diff --git a/web/test/orderListApi.test.mjs b/web/test/orderListApi.test.mjs
+new file mode 100644
+index 0000000..ff30861
+--- /dev/null
++++ b/web/test/orderListApi.test.mjs
+@@ -0,0 +1,13 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { useRealBackend } from "./_backend.mjs";
++import { fetchOrders } from "../src/api/orders.js";
++import { listTotals } from "../src/pages/OrderList.jsx.logic.js";
++
++useRealBackend();
++
++test("order list: API client fetches a non-empty list from the real backend", async () => {
++  const orders = await fetchOrders();
++  assert.ok(Array.isArray(orders) && orders.length > 0, "주문 목록이 비어 있거나 배열이 아니다");
++  for (const t of listTotals(orders)) assert.match(t, /^[A-Z]{3} \d+\.\d{2}$/);
++});
+commit cb2e0d5
+scripted T09
+
+---
+ backend/app/main.py  | 2 +-
+ backend/openapi.json | 9 +++++++++
+ ci/integration.py    | 2 +-
+ 3 files changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/backend/app/main.py b/backend/app/main.py
+index f685355..ecea17e 100644
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -38,5 +38,5 @@ def get_order(order_id: int) -> dict:
+ 
+ 
+ @app.get("/orders", response_model=List[Order])
+-def list_orders(page: int = 1) -> list:
++def list_orders(tenant: str, page: int = 1) -> list:
+     return list(_ORDERS.values())
+diff --git a/backend/openapi.json b/backend/openapi.json
+index 9a0b425..a033943 100644
+--- a/backend/openapi.json
++++ b/backend/openapi.json
+@@ -120,6 +120,15 @@
+       "get": {
+         "operationId": "list_orders_orders_get",
+         "parameters": [
++          {
++            "in": "query",
++            "name": "tenant",
++            "required": true,
++            "schema": {
++              "title": "Tenant",
++              "type": "string"
++            }
++          },
+           {
+             "in": "query",
+             "name": "page",
+diff --git a/ci/integration.py b/ci/integration.py
+index 0055013..67ca314 100644
+--- a/ci/integration.py
++++ b/ci/integration.py
+@@ -23,7 +23,7 @@ from fastapi.testclient import TestClient  # noqa: E402
+ from backend.app.main import app  # noqa: E402
+ 
+ client = TestClient(app)
+-fixture = {"detail": client.get("/orders/1").json(), "list": client.get("/orders").json()}
++fixture = {"detail": client.get("/orders/1").json(), "list": client.get("/orders", params={"tenant": "t1"}).json()}
+ with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+     json.dump(fixture, f)
+ 
