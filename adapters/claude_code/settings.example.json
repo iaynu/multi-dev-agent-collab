@@ -1,0 +1,20 @@
+{
+  "_comment": "개발자 저장소의 .claude/settings.json에 병합한다. COLLAB_HOME은 collab-engine 체크아웃 경로. 실제 Claude Code에서의 동작은 아직 미검증(DEVIATIONS.md DV-04).",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 \"$COLLAB_HOME/adapters/claude_code/collab_hook.py\" session-start", "timeout": 3 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$COLLAB_HOME/adapters/claude_code/collab_hook.py\" post-tool-use", "timeout": 3 }
+        ]
+      }
+    ]
+  }
+}

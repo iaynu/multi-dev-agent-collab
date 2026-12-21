@@ -1,0 +1,37 @@
+arm,b_saw_claim,category,detect_latency_ms,detected_pre_merge,failed_checks,fix_action,fn_files,fp_files,integration_failed_at_merge,latent,llm_calls,low_conf_false,low_conf_files,low_conf_true,notice_final_state,repeat,reported_files,schema_visible,severity,task,title,tp_files,truth_files
+A,,field_remove_rename,,False,frontend-backend-integration,none,3,0,True,False,0,0,,0,,0,,True,,T01,total_price → pricing.total 이동,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+B,False,field_remove_rename,,False,frontend-backend-integration,none,3,0,True,False,0,0,,0,,0,,True,,T01,total_price → pricing.total 이동,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+C,,field_remove_rename,47.7,True,,proposed,0,0,False,False,0,0,,0,resolved,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js,True,breaking,T01,total_price → pricing.total 이동,3,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+A,,field_remove_rename,,False,,none,2,0,False,False,0,0,,0,,0,,True,,T02,status → state 이름 변경,0,web/src/pages/OrderList.jsx;web/src/view/orderView.js
+B,False,field_remove_rename,,False,,none,2,0,False,False,0,0,,0,,0,,True,,T02,status → state 이름 변경,0,web/src/pages/OrderList.jsx;web/src/view/orderView.js
+C,,field_remove_rename,50.2,True,,proposed,0,0,False,False,0,1,web/src/pages/OrderDetail.jsx,0,resolved,0,web/src/pages/OrderList.jsx;web/src/view/orderView.js,True,breaking,T02,status → state 이름 변경,2,web/src/pages/OrderList.jsx;web/src/view/orderView.js
+A,,field_remove_rename,,False,frontend-backend-integration,none,3,0,True,False,0,0,,0,,0,,True,,T03,currency 필드 제거,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+B,False,field_remove_rename,,False,frontend-backend-integration,none,3,0,True,False,0,0,,0,,0,,True,,T03,currency 필드 제거,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+C,,field_remove_rename,43.2,True,frontend-backend-integration,disputed,0,0,True,False,0,0,,0,,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js,True,breaking,T03,currency 필드 제거,3,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+A,,field_remove_rename,,False,,none,0,0,False,False,0,0,,0,,0,,True,,T04,items[].sku → product_id (프론트 미사용),0,
+B,False,field_remove_rename,,False,,none,0,0,False,False,0,0,,0,,0,,True,,T04,items[].sku → product_id (프론트 미사용),0,
+C,,field_remove_rename,44.8,True,,disputed,0,0,False,False,0,0,,0,,0,,True,risky,T04,items[].sku → product_id (프론트 미사용),0,
+A,,type_nullable,,False,frontend-backend-integration,none,3,0,True,False,0,0,,0,,0,,True,,T05,total_price number → string,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+B,False,type_nullable,,False,frontend-backend-integration,none,3,0,True,False,0,0,,0,,0,,True,,T05,total_price number → string,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+C,,type_nullable,51.2,True,frontend-backend-integration,disputed,0,0,True,False,0,0,,0,,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js,True,breaking,T05,total_price number → string,3,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+A,,type_nullable,,False,,none,3,0,False,True,0,0,,0,,0,,True,,T06,total_price nullable 전환,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+B,False,type_nullable,,False,,none,3,0,False,True,0,0,,0,,0,,True,,T06,total_price nullable 전환,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+C,,type_nullable,48.4,True,,disputed,0,0,False,True,0,0,,0,,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js,True,breaking,T06,total_price nullable 전환,3,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+A,,type_nullable,,False,,none,0,0,False,False,0,0,,0,,0,,True,,T07,id integer → string (프론트는 문자열도 처리),0,
+B,False,type_nullable,,False,,none,0,0,False,False,0,0,,0,,0,,True,,T07,id integer → string (프론트는 문자열도 처리),0,
+C,,type_nullable,52.7,True,,disputed,0,0,False,False,0,2,web/src/pages/OrderList.jsx;web/src/view/orderView.js,0,,0,,True,risky,T07,id integer → string (프론트는 문자열도 처리),0,
+A,,path_method,,False,backend-contract;frontend-backend-integration,none,1,0,True,False,0,0,,0,,0,,True,,T08,GET /orders/{id} → /v2/orders/{id},0,web/src/api/orders.js
+B,False,path_method,,False,backend-contract;frontend-backend-integration,none,1,0,True,False,0,0,,0,,0,,True,,T08,GET /orders/{id} → /v2/orders/{id},0,web/src/api/orders.js
+C,,path_method,45.5,True,backend-contract;frontend-backend-integration,disputed,0,0,True,False,0,0,,0,,0,web/src/api/orders.js,True,breaking,T08,GET /orders/{id} → /v2/orders/{id},1,web/src/api/orders.js
+A,,path_method,,False,frontend-backend-integration,none,1,0,True,False,0,0,,0,,0,,True,,T09,GET /orders 필수 쿼리 tenant 추가,0,web/src/api/orders.js
+B,False,path_method,,False,frontend-backend-integration,none,1,0,True,False,0,0,,0,,0,,True,,T09,GET /orders 필수 쿼리 tenant 추가,0,web/src/api/orders.js
+C,,path_method,46.5,True,frontend-backend-integration,disputed,0,0,True,False,0,0,,0,,0,web/src/api/orders.js,True,breaking,T09,GET /orders 필수 쿼리 tenant 추가,1,web/src/api/orders.js
+A,,behavioral,,False,,none,1,0,False,False,0,0,,0,,0,,False,,T10,page 기준 1 → 0 (스키마 동일),0,web/src/api/orders.js
+B,False,behavioral,,False,,none,1,0,False,False,0,0,,0,,0,,False,,T10,page 기준 1 → 0 (스키마 동일),0,web/src/api/orders.js
+C,,behavioral,25.4,False,,none,1,0,False,False,0,0,,0,,0,,False,,T10,page 기준 1 → 0 (스키마 동일),0,web/src/api/orders.js
+A,,behavioral,,False,,none,0,0,False,False,0,0,,0,,0,,False,,T11,404 오류 본문 형식 변경 (프론트 미파싱),0,
+B,False,behavioral,,False,,none,0,0,False,False,0,0,,0,,0,,False,,T11,404 오류 본문 형식 변경 (프론트 미파싱),0,
+C,,behavioral,26.7,False,,none,0,0,False,False,0,0,,0,,0,,False,,T11,404 오류 본문 형식 변경 (프론트 미파싱),0,
+A,,behavioral,,False,frontend-backend-integration,none,1,0,True,False,0,0,,0,,0,,False,,T12,currency 값 형식 'USD' → 'usd' (스키마 동일),0,web/src/view/orderView.js
+B,False,behavioral,,False,frontend-backend-integration,none,1,0,True,False,0,0,,0,,0,,False,,T12,currency 값 형식 'USD' → 'usd' (스키마 동일),0,web/src/view/orderView.js
+C,,behavioral,28.2,False,frontend-backend-integration,none,1,0,True,False,0,0,,0,,0,,False,,T12,currency 값 형식 'USD' → 'usd' (스키마 동일),0,web/src/view/orderView.js

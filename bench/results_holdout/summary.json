@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-11-17T08:44:14.160965+00:00",
+  "agent": "mock (deterministic)",
+  "note": "Mock Agent 결과. 실제 LLM 에이전트 협업 효과의 근거가 아니다.",
+  "arms": {
+    "A": {
+      "runs": 4,
+      "integration_failures_at_merge": 2,
+      "llm_calls": 0
+    },
+    "B": {
+      "runs": 4,
+      "integration_failures_at_merge": 2,
+      "llm_calls": 0
+    },
+    "C": {
+      "runs": 4,
+      "integration_failures_at_merge": 0,
+      "llm_calls": 0,
+      "schema_visible_tasks": 4,
+      "schema_visible_detected": 4,
+      "recall_schema_visible": 1.0,
+      "behavioral_detected": 0,
+      "reported_files": 6,
+      "fp_files": 0,
+      "fp_rate_files": 0.0,
+      "fn_files": 0,
+      "low_conf_files_true": 0,
+      "low_conf_files_false": 0,
+      "file_recall": 1.0,
+      "detect_latency_ms_median": 49.7,
+      "fix_proposed": 3,
+      "fix_disputed_to_human": 1
+    }
+  }
+}

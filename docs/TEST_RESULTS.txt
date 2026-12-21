@@ -1,0 +1,57 @@
+# pytest -v (device: Python 3.10.12, git version 2.34.1, node v22.23.4, 2026-11-17T08:42:12+00:00)
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: <project-root>
+plugins: anyio-4.16.0
+collecting ... collected 48 items
+
+tests/test_adapter.py::test_hook_fail_open_when_engine_down_and_spool_replay PASSED
+tests/test_adapter.py::test_session_start_outputs_additional_context PASSED
+tests/test_adapter.py::test_git_post_commit_hook_installed_in_repo PASSED
+tests/test_adapter.py::test_mcp_stdio_server_exposes_five_tools PASSED
+tests/test_agents.py::test_llm_agent_path_records_measured_usage PASSED
+tests/test_agents.py::test_llm_agent_skips_when_budget_exceeded PASSED
+tests/test_agents.py::test_unknown_usage_is_not_recorded_as_numbers PASSED
+tests/test_agents.py::test_budget_exceeded_returns_429 PASSED
+tests/test_agents.py::test_mock_agent_escalates_type_change PASSED
+tests/test_e2e_mock.py::test_backend_contract_change_end_to_end PASSED
+tests/test_openapi_diff.py::test_field_removed_is_breaking_with_rename_hint PASSED
+tests/test_openapi_diff.py::test_added_only_is_not_breaking PASSED
+tests/test_openapi_diff.py::test_type_and_nullable_changes_are_breaking PASSED
+tests/test_openapi_diff.py::test_required_to_optional_in_response_is_breaking PASSED
+tests/test_openapi_diff.py::test_operation_removed_and_new_required_param PASSED
+tests/test_openapi_diff.py::test_owners_and_globs PASSED
+tests/test_ops.py::test_multi_process_writers_keep_audit_chain_intact PASSED
+tests/test_ops.py::test_backup_and_audit_anchor PASSED
+tests/test_ops.py::test_inject_stays_under_hook_output_cap PASSED
+tests/test_pipeline.py::test_field_removal_creates_breaking_notice_with_locations PASSED
+tests/test_pipeline.py::test_additive_change_creates_no_breaking_notice PASSED
+tests/test_pipeline.py::test_duplicate_event_creates_single_notice PASSED
+tests/test_pipeline.py::test_revert_makes_notice_obsolete PASSED
+tests/test_pipeline.py::test_out_of_order_old_commit_is_ignored PASSED
+tests/test_pipeline.py::test_old_timestamp_event_is_ignored PASSED
+tests/test_pipeline.py::test_processing_failure_is_retried_without_duplicates PASSED
+tests/test_pipeline.py::test_offline_recipient_keeps_pending_then_delivered_on_session PASSED
+tests/test_pipeline.py::test_non_contract_commit_is_processed_without_analysis PASSED
+tests/test_pipeline.py::test_state_transitions_reconstructable_from_audit PASSED
+tests/test_policies.py::test_fact_without_evidence_is_422 PASSED
+tests/test_policies.py::test_agent_cannot_approve_and_it_is_audited PASSED
+tests/test_policies.py::test_agent_cannot_set_verified PASSED
+tests/test_policies.py::test_human_cannot_approve_assumption PASSED
+tests/test_policies.py::test_secret_rejected_and_not_logged PASSED
+tests/test_policies.py::test_actor_is_stamped_from_token_not_body PASSED
+tests/test_policies.py::test_private_by_default_and_project_isolation PASSED
+tests/test_policies.py::test_prompt_injection_claim_is_quarantined_and_not_injected PASSED
+tests/test_policies.py::test_injection_text_cannot_escape_data_block PASSED
+tests/test_policies.py::test_audit_chain_detects_tampering PASSED
+tests/test_policies.py::test_unknown_token_and_ci_only_endpoints PASSED
+tests/test_policies.py::test_agent_rate_limit PASSED
+tests/test_policies.py::test_decision_conflict_is_recorded_not_overwritten PASSED
+tests/test_refsearch_precision.py::test_receiver_origin PASSED
+tests/test_refsearch_precision.py::test_classify_field_reference PASSED
+tests/test_refsearch_precision.py::test_scalar_type_change_display_only_is_low PASSED
+tests/test_refsearch_precision.py::test_status_rename_no_longer_touches_unrelated_code PASSED
+tests/test_refsearch_precision.py::test_new_required_param_points_at_endpoint_call_site PASSED
+tests/test_refsearch_precision.py::test_harmless_scalar_type_change_is_risky_not_breaking PASSED
+
+============================= 48 passed in 38.80s ==============================

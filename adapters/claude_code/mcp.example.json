@@ -1,0 +1,14 @@
+{
+  "_comment": "개발자 저장소의 .mcp.json 예시. 토큰은 파일에 쓰지 말고 환경변수로 넘긴다.",
+  "mcpServers": {
+    "collab-engine": {
+      "command": "python3",
+      "args": ["${COLLAB_HOME}/adapters/claude_code/mcp_server.py"],
+      "env": {
+        "COLLAB_URL": "${COLLAB_URL}",
+        "COLLAB_TOKEN": "${COLLAB_TOKEN}",
+        "COLLAB_PROJECT": "${COLLAB_PROJECT}"
+      }
+    }
+  }
+}

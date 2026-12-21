@@ -1,0 +1,52 @@
+# --- 비밀·환경 파일 (절대 커밋 금지) ---
+.env
+.env.*
+!.env.example
+tokens.json
+new-tokens.json
+invite-*.json
+invites/
+credentials.json
+*.pem
+*.key
+*.pfx
+
+# --- 엔진 런타임 데이터 ---
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+backups/
+engine-mirror/
+
+# --- 개발자별 로컬 설정 (collab join/install 이 생성) ---
+.collab/local.json
+.collab/spool/
+.collab/hook-log/
+.claude/settings.local.json
+.mcp.json
+
+# --- 라이브 테스트 산출물 ---
+live/
+live[0-9]*/
+
+# --- 작업 중 백업·캐시·빌드 ---
+.backup-before-*/
+*.zip
+*복사본*/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+*.egg-info/
+build/
+dist/
+
+# --- OS·에디터 ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

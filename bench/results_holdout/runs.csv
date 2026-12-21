@@ -1,0 +1,13 @@
+arm,b_saw_claim,category,detect_latency_ms,detected_pre_merge,failed_checks,fix_action,fn_files,fp_files,integration_failed_at_merge,latent,llm_calls,low_conf_false,low_conf_files,low_conf_true,notice_final_state,repeat,reported_files,schema_visible,severity,task,title,tp_files,truth_files
+A,,holdout,,False,frontend-backend-integration,none,1,0,True,False,0,0,,0,,0,,True,,H01,items → lines 이름 변경,0,web/src/view/orderView.js
+B,False,holdout,,False,frontend-backend-integration,none,1,0,True,False,0,0,,0,,0,,True,,H01,items → lines 이름 변경,0,web/src/view/orderView.js
+C,,holdout,51.0,True,,proposed,0,0,False,False,0,0,,0,resolved,0,web/src/view/orderView.js,True,breaking,H01,items → lines 이름 변경,1,web/src/view/orderView.js
+A,,holdout,,False,frontend-backend-integration,none,3,0,True,False,0,0,,0,,0,,True,,H02,currency → currency_code 이름 변경,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+B,False,holdout,,False,frontend-backend-integration,none,3,0,True,False,0,0,,0,,0,,True,,H02,currency → currency_code 이름 변경,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+C,,holdout,49.7,True,,proposed,0,0,False,False,0,0,,0,resolved,0,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js,True,breaking,H02,currency → currency_code 이름 변경,3,web/src/pages/OrderList.jsx;web/src/pages/OrderList.jsx.logic.js;web/src/view/orderView.js
+A,,holdout,,False,,none,2,0,False,False,0,0,,0,,0,,True,,H03,id → order_id 이름 변경,0,web/src/pages/OrderList.jsx;web/src/view/orderView.js
+B,False,holdout,,False,,none,2,0,False,False,0,0,,0,,0,,True,,H03,id → order_id 이름 변경,0,web/src/pages/OrderList.jsx;web/src/view/orderView.js
+C,,holdout,47.5,True,,proposed,0,0,False,False,0,0,,0,resolved,0,web/src/pages/OrderList.jsx;web/src/view/orderView.js,True,breaking,H03,id → order_id 이름 변경,2,web/src/pages/OrderList.jsx;web/src/view/orderView.js
+A,,holdout,,False,,none,0,0,False,False,0,0,,0,,0,,True,,H04,items[].quantity → qty (프론트 미사용),0,
+B,False,holdout,,False,,none,0,0,False,False,0,0,,0,,0,,True,,H04,items[].quantity → qty (프론트 미사용),0,
+C,,holdout,46.5,True,,disputed,0,0,False,False,0,0,,0,,0,,True,risky,H04,items[].quantity → qty (프론트 미사용),0,
